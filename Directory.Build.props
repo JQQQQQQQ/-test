@@ -1,0 +1,24 @@
+<!--
+  Directory.Build.props - 全局构建属性
+
+  【最佳实践】
+  1. 放在解决方案根目录，所有项目自动继承
+  2. 统一管理 TFM、语言版本、代码分析等设置
+  3. 避免每个 csproj 重复配置
+-->
+<Project>
+  <PropertyGroup>
+    <!-- 启用最新 C# 语言特性 -->
+    <LangVersion>latest</LangVersion>
+
+    <!-- 启用 Nullable 引用类型（编译器帮你捕获空引用问题） -->
+    <Nullable>enable</Nullable>
+
+    <!-- 隐式 global using，减少样板代码 -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- 启用代码分析器，发现潜在问题 -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+  </PropertyGroup>
+</Project>
